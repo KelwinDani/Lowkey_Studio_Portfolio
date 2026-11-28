@@ -45,6 +45,28 @@ const isMobile = () => window.innerWidth < 768;
 /* ════════════════════════════════════════════════════════════════
    3. NAVIGATION — SCROLL-LINKED GLASS HEADER
    ════════════════════════════════════════════════════════════════ */
+(function initScrollReveal() {
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if (!revealEls.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: '0px 0px -10% 0px', threshold: 0 }
+  );
+
+  revealEls.forEach((el) => observer.observe(el));
+})();
+
+/* ════════════════════════════════════════════════════════════════════════════════
+   3. NAVIGATION — SCROLL-LINKED GLASS HEADER
+   ═════════════════════════════════════════════════════════════════════ */
 (function initNavScroll() {
   const header = document.getElementById('site-header');
   if (!header) return;

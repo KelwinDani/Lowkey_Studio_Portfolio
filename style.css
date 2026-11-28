@@ -586,6 +586,199 @@ a {
   100% { top: 100%;  height: 40%; }
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════════
+   FOUNDER SECTION — 00 // FOUNDER
+   Two-column desktop portrait + bio, sleek scroll reveal
+   ═════════════════════════════════════════════════════════════════════════════════ */
+
+.founder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
+  align-items: center;
+}
+
+/* ── Left column: portrait frame (4:5) ── */
+.founder-portrait-col {
+  position: relative;
+}
+
+.portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.05) brightness(0.85) saturate(0.9);
+  transition: transform 0.6s var(--ease-cinema);
+}
+
+.portrait-frame:hover .portrait-img {
+  transform: scale(1.03);
+}
+
+/── Dark styled fallback placeholder (when founder.webp is absent) ── */
+.portrait-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: radial-gradient(
+    ellipse at 40% 30%,
+    rgba(26, 18, 8, 0.35) 0%,
+    rgba(13, 13, 16, 0.45) 55%,
+    rgba(8, 8, 9, 0.75) 100%
+  );
+  opacity: 1;
+  pointer-events: none;
+}
+
+.portrait-reticle {
+  width: 64px;
+  height: 64px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  position: relative;
+}
+
+.portrait-reticle::before,
+.portrait-reticle::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.08);
+  left: 8px;
+  right: 8px;
+  height: 7px;
+}
+
+.portrait-reticle::before { top: -12px; }
+.portrait-reticle::after  { bottom: -12px; }
+
+.portrait-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 0.25em 0.65em;
+  background: rgba(8, 8, 9, 0.6);
+}
+
+/* ── Right column: founder bio ── */
+.founder-bio-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.founder-kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-amber);
+}
+
+.founder-title {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.founder-lede {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.founder-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.founder-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style: none;
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.founder-meta strong {
+  color: var(--text-primary);
+}
+
+/* ── Scroll-triggered reveal (opacity + translateY) ── */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s var(--ease-cinema),
+    transform 0.7s var(--ease-cinema);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ── Tablet / mobile: stack vertically ── */
+@media (max-width: 767px) {
+  .founder-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .portrait-frame {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .founder-bio-col {
+    text-align: left;
+  }
+}
+
 /* ─── 5. SECTION SHELLS ───────────────────────────────────────── */
 #work,
 #pricing,
