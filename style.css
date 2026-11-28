@@ -1635,3 +1635,454 @@ a {
     opacity: 1 !important;
   }
 }
+
+/* ════════════════════════════════════════════════════════════════
+   PHASE 3 — SHOOT SCOPE CATALOG & WHATSAPP BRIEF BUILDER
+   Pricing header · Workbench layout · Controls · Receipt slate
+   ════════════════════════════════════════════════════════════════ */
+
+/* ─── Section header ──────────────────────────────────────────── */
+.pricing-header {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.pricing-title {
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+}
+
+.pricing-subtitle {
+  max-width: 560px;
+}
+
+/* ─── Two-column workbench ────────────────────────────────────── */
+.scope-workbench {
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* ─── Left column: controls card ─────────────────────────────── */
+.scope-controls {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Control group */
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.control-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  /* Reset for <label> usage */
+  margin: 0;
+  cursor: default;
+}
+
+.control-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hover);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--accent-amber);
+  border-color: rgba(229, 169, 60, 0.4);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.control-optional {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+}
+
+.control-caption {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  padding-top: 0.1rem;
+}
+
+/* ─── Scope pill row (wrap) ───────────────────────────────────── */
+.scope-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ─── Scope pill grid (fixed number columns for day/reel pickers) */
+.scope-pill-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.45rem;
+}
+
+/* 5-item grid for reels */
+[data-group="reels-count"] .scope-pill-grid {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+/* ─── Scope pill base ─────────────────────────────────────────── */
+.scope-pill {
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.5rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  white-space: nowrap;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background-color 0.25s var(--ease-cinema),
+    color            0.25s var(--ease-cinema),
+    border-color     0.25s var(--ease-cinema),
+    box-shadow       0.25s var(--ease-cinema),
+    font-weight      0s;
+  -webkit-tap-highlight-color: transparent;
+  line-height: 1;
+}
+
+.scope-pill:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.scope-pill.is-selected {
+  background: var(--text-primary);
+  color: #080809;
+  border-color: var(--text-primary);
+  font-weight: 700;
+  box-shadow: 0 4px 20px rgba(244, 244, 240, 0.12);
+}
+
+/* Square-ish tactile variant (day & reel count pills) */
+.scope-pill--square {
+  min-height: 48px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.5rem 0.25rem;
+  border-radius: 10px;
+}
+
+.scope-pill--square.is-selected {
+  font-weight: 700;
+}
+
+/* ─── Textarea & char counter ─────────────────────────────────── */
+.textarea-wrap {
+  position: relative;
+}
+
+.textarea-wrap textarea {
+  width: 100%;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  padding-bottom: 2rem; /* space for char counter */
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  resize: vertical;
+  min-height: 90px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  /* Reset appearance */
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.textarea-wrap textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.textarea-wrap textarea:focus {
+  outline: none;
+  border-color: var(--accent-amber);
+  box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.12);
+}
+
+.char-counter {
+  position: absolute;
+  bottom: 0.6rem;
+  right: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.char-counter.is-near-limit {
+  color: var(--accent-amber);
+}
+
+/* ─── Right column: receipt / brief slate ─────────────────────── */
+.scope-receipt {
+  position: sticky;
+  top: calc(var(--nav-height) + 1.5rem);
+  background: linear-gradient(180deg, #131317 0%, #0C0C0E 100%);
+  border: 1px solid var(--border-hover);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Slate header bar */
+.receipt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.receipt-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.receipt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-amber);
+  border: 1px solid rgba(229, 169, 60, 0.3);
+  border-radius: 4px;
+  padding: 0.2em 0.55em;
+}
+
+/* Pulsing green dot (booking-available indicator) */
+.receipt-dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-whatsapp);
+  animation: pulse-dot 2.8s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.receipt-divider {
+  border: none;
+  border-top: 1px dashed var(--border-subtle);
+  margin: 1.15rem 0;
+}
+
+/* Key-value readout rows */
+.brief-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+}
+
+.brief-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.brief-key {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.brief-val {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  text-align: right;
+  font-style: normal;
+  transition: color 0.2s ease;
+}
+
+.brief-val--amber {
+  color: var(--accent-amber);
+}
+
+/* WhatsApp message preview block */
+.wa-preview-block {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.wa-preview-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.wa-preview-text {
+  background: rgba(8, 8, 9, 0.75);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  white-space: pre-line;
+  word-break: break-word;
+  margin: 0;
+  /* no scrollbars — text wraps */
+  overflow: hidden;
+}
+
+/* Primary WhatsApp CTA */
+.scope-wa-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+  margin-top: 1.35rem;
+  padding: 1rem 1.4rem;
+  background: var(--accent-whatsapp);
+  color: #05140B;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 12px;
+  text-decoration: none;
+  transition:
+    transform 0.25s var(--ease-cinema),
+    filter    0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scope-wa-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.scope-wa-btn:active {
+  transform: translateY(0);
+  filter: brightness(0.96);
+}
+
+/* Copy brief button */
+.copy-brief-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.65rem;
+  padding: 0.65rem 1rem;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    color        0.2s ease,
+    border-color 0.2s ease,
+    background   0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.copy-brief-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.copy-brief-btn.is-copied {
+  color: var(--accent-whatsapp);
+  border-color: rgba(37, 211, 102, 0.4);
+  background: rgba(37, 211, 102, 0.06);
+}
+
+/* ─── Responsive: tablet & mobile ────────────────────────────── */
+@media (max-width: 959px) {
+  .scope-workbench {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  /* Receipt card not sticky on mobile — flows naturally */
+  .scope-receipt {
+    position: static;
+  }
+
+  /* Day pills: still 7 columns but allow scroll on very small screens */
+  [data-group="shoot-days"] .scope-pill-grid {
+    grid-template-columns: repeat(7, minmax(36px, 1fr));
+  }
+}
+
+@media (max-width: 479px) {
+  /* Wrap category pills */
+  .scope-pill-row {
+    gap: 0.4rem;
+  }
+
+  .scope-pill {
+    font-size: 0.75rem;
+    padding: 0.45rem 0.7rem;
+  }
+
+  /* Compact day/reel grid on very small phones */
+  [data-group="shoot-days"] .scope-pill-grid {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.3rem;
+  }
+
+  .scope-pill--square {
+    min-height: 42px;
+    font-size: 0.88rem;
+  }
+}

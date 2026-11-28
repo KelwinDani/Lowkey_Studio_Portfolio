@@ -528,42 +528,163 @@
   </div>
 
   <!-- ═══════════════════════════════════════════
-       02 // CUSTOM PRICING (Phase 3 shell)
+       02 // CUSTOM SCOPE & PRICING — Phase 3
   ════════════════════════════════════════════ -->
   <section id="pricing" aria-labelledby="pricing-heading">
     <div class="section-inner">
-      <header class="section-header">
-        <span class="section-index" aria-hidden="true">02</span>
-        <h2 class="section-title" id="pricing-heading">CUSTOM PRICING</h2>
-        <p class="section-subtitle">
-          Transparent, no-surprise packages for brands, creators, and individuals who value cinematic quality on mobile.
-        </p>
-      </header>
 
-      <!-- Phase 3 placeholder -->
-      <div class="placeholder-pricing-row">
-        <div class="placeholder-tier">
-          <p class="tier-label">Starter Reel</p>
-          <p class="tier-price">From ₹3,999</p>
-          <p class="tier-note">Perfect for content creators &amp; social media drops.</p>
-        </div>
-        <div class="placeholder-tier tier-featured">
-          <p class="tier-label">Brand Film</p>
-          <p class="tier-price">From ₹9,999</p>
-          <p class="tier-note">Full cinematic production for businesses &amp; launches.</p>
-        </div>
-        <div class="placeholder-tier">
-          <p class="tier-label">Wedding Cinema</p>
-          <p class="tier-price">Custom Quote</p>
-          <p class="tier-note">Narrative wedding films crafted around your moments.</p>
+      <!-- Section header -->
+      <div class="pricing-header">
+        <div>
+          <span class="section-index" aria-hidden="true">02 // CUSTOM SCOPE &amp; PRICING</span>
+          <h2 class="section-title pricing-title" id="pricing-heading">Build Your Shoot.</h2>
+          <p class="section-subtitle pricing-subtitle">
+            Every frame is priced around your production scope—no rigid packages. Configure your days and deliverables below to send an instant brief directly to our WhatsApp.
+          </p>
         </div>
       </div>
 
-      <p class="phase-note">
-        <span class="phase-tag">Phase 3</span>
-        Interactive pricing table with add-ons, comparison toggles, and inline WhatsApp quote request lands here.
-      </p>
-    </div>
+      <!-- Two-column workbench -->
+      <div class="scope-workbench">
+
+        <!-- ── LEFT: Scope controls ─────────────────── -->
+        <div class="scope-controls" role="form" aria-label="Shoot scope configurator">
+
+          <!-- Step 01: Shoot Category -->
+          <div class="control-group" data-group="shoot-type">
+            <p class="control-label">
+              <span class="control-step">01</span>
+              SHOOT CATEGORY
+            </p>
+            <div class="scope-pill-row" role="radiogroup" aria-label="Shoot category">
+              <button class="scope-pill is-selected" role="radio" aria-checked="true"  data-value="Wedding / Sangeet">Wedding / Sangeet</button>
+              <button class="scope-pill"              role="radio" aria-checked="false" data-value="Post-Wedding">Post-Wedding</button>
+              <button class="scope-pill"              role="radio" aria-checked="false" data-value="Automotive">Automotive</button>
+              <button class="scope-pill"              role="radio" aria-checked="false" data-value="Brand / Cafe">Brand / Cafe</button>
+              <button class="scope-pill"              role="radio" aria-checked="false" data-value="Event / Custom">Event / Custom</button>
+            </div>
+          </div>
+
+          <!-- Step 02: Shoot Days -->
+          <div class="control-group" data-group="shoot-days">
+            <p class="control-label">
+              <span class="control-step">02</span>
+              SHOOT DURATION (DAYS)
+            </p>
+            <div class="scope-pill-grid" role="radiogroup" aria-label="Number of shoot days">
+              <button class="scope-pill scope-pill--square" role="radio" aria-checked="false" data-value="1">1</button>
+              <button class="scope-pill scope-pill--square is-selected" role="radio" aria-checked="true"  data-value="2">2</button>
+              <button class="scope-pill scope-pill--square" role="radio" aria-checked="false" data-value="3">3</button>
+              <button class="scope-pill scope-pill--square" role="radio" aria-checked="false" data-value="4">4</button>
+              <button class="scope-pill scope-pill--square" role="radio" aria-checked="false" data-value="5">5</button>
+              <button class="scope-pill scope-pill--square" role="radio" aria-checked="false" data-value="6">6</button>
+              <button class="scope-pill scope-pill--square" role="radio" aria-checked="false" data-value="7">7</button>
+            </div>
+            <p class="control-caption">Multi-day shoots include travel &amp; location coordination across Tamil Nadu.</p>
+          </div>
+
+          <!-- Step 03: Reels Needed -->
+          <div class="control-group" data-group="reels-count">
+            <p class="control-label">
+              <span class="control-step">03</span>
+              DELIVERABLE REELS NEEDED
+            </p>
+            <div class="scope-pill-grid" role="radiogroup" aria-label="Number of reels needed">
+              <button class="scope-pill scope-pill--square" role="radio" aria-checked="false" data-value="1">1</button>
+              <button class="scope-pill scope-pill--square" role="radio" aria-checked="false" data-value="2">2</button>
+              <button class="scope-pill scope-pill--square" role="radio" aria-checked="false" data-value="3">3</button>
+              <button class="scope-pill scope-pill--square" role="radio" aria-checked="false" data-value="4">4</button>
+              <button class="scope-pill scope-pill--square is-selected" role="radio" aria-checked="true"  data-value="5+">5+</button>
+            </div>
+            <p class="control-caption">Includes vertical 9:16 cuts, sound design &amp; cinema color grade.</p>
+          </div>
+
+          <!-- Step 04: Description & Location -->
+          <div class="control-group">
+            <label class="control-label" for="shoot-description">
+              <span class="control-step">04</span>
+              SHOOT DETAILS &amp; LOCATION <span class="control-optional">(OPTIONAL)</span>
+            </label>
+            <div class="textarea-wrap">
+              <textarea
+                id="shoot-description"
+                rows="3"
+                maxlength="320"
+                placeholder="e.g., Wedding shoot and post-wedding shoot in Erode / Coimbatore, outdoor morning + reception coverage..."
+                aria-describedby="char-counter"
+              ></textarea>
+              <span class="char-counter" id="char-counter" aria-live="polite" aria-atomic="true">0 / 320</span>
+            </div>
+          </div>
+
+        </div><!-- /.scope-controls -->
+
+        <!-- ── RIGHT: Live receipt / brief slate ──── -->
+        <aside class="scope-receipt" aria-label="Live production brief preview" aria-live="polite">
+
+          <!-- Slate header bar -->
+          <div class="receipt-header">
+            <span class="receipt-label">PRODUCTION BRIEF // LIVE PREVIEW</span>
+            <span class="receipt-badge">
+              <span class="receipt-dot" aria-hidden="true"></span>
+              CUSTOM QUOTE
+            </span>
+          </div>
+          <div class="receipt-divider" aria-hidden="true"></div>
+
+          <!-- Key-value readout rows -->
+          <dl class="brief-rows">
+            <div class="brief-row">
+              <dt class="brief-key">CATEGORY</dt>
+              <dd class="brief-val" id="preview-category">Wedding / Sangeet</dd>
+            </div>
+            <div class="brief-row">
+              <dt class="brief-key">SHOOT DAYS</dt>
+              <dd class="brief-val" id="preview-days">2 Days</dd>
+            </div>
+            <div class="brief-row">
+              <dt class="brief-key">REELS NEEDED</dt>
+              <dd class="brief-val" id="preview-reels">5+ Reels</dd>
+            </div>
+            <div class="brief-row">
+              <dt class="brief-key">PRICING MODEL</dt>
+              <dd class="brief-val brief-val--amber">Custom Work-Based Quote</dd>
+            </div>
+          </dl>
+
+          <!-- WhatsApp message preview -->
+          <div class="wa-preview-block">
+            <p class="wa-preview-label">AUTO-FILLED WHATSAPP MESSAGE:</p>
+            <pre class="wa-preview-text" id="whatsapp-preview-text" aria-live="polite" aria-atomic="true"></pre>
+          </div>
+
+          <!-- Primary CTA -->
+          <a
+            id="whatsapp-quote-btn"
+            class="scope-wa-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Send your production brief on WhatsApp"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Send Brief on WhatsApp →
+          </a>
+
+          <!-- Secondary: Copy to clipboard -->
+          <button type="button" id="copy-brief-btn" class="copy-brief-btn" aria-label="Copy brief text to clipboard">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            <span class="copy-btn-label">Copy Brief Text</span>
+          </button>
+
+        </aside><!-- /.scope-receipt -->
+      </div><!-- /.scope-workbench -->
+    </div><!-- /.section-inner -->
   </section>
 
   <!-- ═══════════════════════════════════════════

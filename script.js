@@ -582,3 +582,208 @@ const isMobile = () => window.innerWidth < 768;
     }
   });
 })();
+
+/* ════════════════════════════════════════════════════════════════
+   PHASE 3 — INTERACTIVE SCOPE CATALOG & WHATSAPP BRIEF BUILDER
+   Reactive State · Live Slate Preview · Dynamic WhatsApp URL
+   ════════════════════════════════════════════════════════════════ */
+
+(function initScopeCatalog() {
+  'use strict';
+
+  // ─── DOM Elements ───────────────────────────────────────────────
+  const categoryButtons = document.querySelectorAll('[data-group="shoot-type"] .scope-pill');
+  const daysButtons     = document.querySelectorAll('[data-group="shoot-days"] .scope-pill');
+  const reelsButtons    = document.querySelectorAll('[data-group="reels-count"] .scope-pill');
+  const notesTextarea   = document.getElementById('shoot-description');
+  const charCounter     = document.getElementById('char-counter');
+
+  // Live preview elements
+  const previewCategory = document.getElementById('preview-category');
+  const previewDays     = document.getElementById('preview-days');
+  const previewReels    = document.getElementById('preview-reels');
+  const waPreviewText   = document.getElementById('whatsapp-preview-text');
+
+  // CTA buttons
+  const waBtn        = document.getElementById('whatsapp-quote-btn');
+  const copyBriefBtn = document.getElementById('copy-brief-btn');
+
+  if (!categoryButtons.length || !daysButtons.length || !reelsButtons.length ||
+      !notesTextarea || !waBtn) {
+    console.warn('[Phase 3] Required elements not found — skipping catalog init.');
+    return;
+  }
+
+  // ─── Reactive State ─────────────────────────────────────────────
+  const state = {
+    category: 'Wedding / Sangeet',  // matches the default is-selected pill
+    days:     '2',                  // matches the default is-selected pill
+    reels:    '5+',                 // matches the default is-selected pill
+    notes:    '',                   // empty by default
+  };
+
+  // ─── Helper: Toggle Active State ───────────────────────────────
+  const setActivePill = (buttons, activeButton, value) => {
+    buttons.forEach(btn => {
+      btn.classList.remove('is-selected');
+      btn.setAttribute('aria-checked', 'false');
+    });
+    activeButton.classList.add('is-selected');
+    activeButton.setAttribute('aria-checked', 'true');
+  };
+
+  // ─── Build WhatsApp Message Text ────────────────────────────────
+  const buildWhatsAppMessage = () => {
+    const notesDisplay = state.notes.trim() || 'Open to creative direction';
+    return `Hey low_key.studio! I'd like to discuss a custom shoot:
+
+• Category: ${state.category}
+• Shoot Duration: ${state.days} Day(s)
+• Reels Deliverable: ${state.reels} Reel(s)
+• Brief / Vision: ${notesDisplay}`;
+  };
+
+  // ─── Build WhatsApp URL ─────────────────────────────────────────
+  const buildWhatsAppUrl = () => {
+    const message = buildWhatsAppMessage();
+    const encoded = encodeURIComponent(message);
+    return `https://wa.me/919487354961?text=${encoded}`;
+  };
+
+  // ─── Update Live Slate Receipt Preview ─────────────────────────
+  const updateSlatePreview = () => {
+    // Update receipt readout
+    if (previewCategory) previewCategory.textContent = state.category;
+    if (previewDays)     previewDays.textContent     = `${state.days} Day${state.days === '1' ? '' : 's'}`;
+    if (previewReels)    previewReels.textContent    = `${state.reels} Reel${state.reels === '1' ? '' : 's'}`;
+
+    // Update WhatsApp preview text
+    if (waPreviewText) {
+      waPreviewText.textContent = buildWhatsAppMessage();
+    }
+
+    // Update WhatsApp button href
+    if (waBtn) {
+      waBtn.href = buildWhatsAppUrl();
+    }
+  };
+
+  // ─── Category Pills (single-select) ─────────────────────────────
+  categoryButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.value;
+      if (!value) return;
+
+      setActivePill(categoryButtons, btn, value);
+      state.category = value;
+      updateSlatePreview();
+    });
+  });
+
+  // ─── Shoot Days Pills (single-select, 1–7) ──────────────────────
+  daysButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.value;
+      if (!value) return;
+
+      setActivePill(daysButtons, btn, value);
+      state.days = value;
+      updateSlatePreview();
+    });
+  });
+
+  // ─── Reels Count Pills (single-select) ──────────────────────────
+  reelsButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.value;
+      if (!value) return;
+
+      setActivePill(reelsButtons, btn, value);
+      state.reels = value;
+      updateSlatePreview();
+    });
+  });
+
+  // ─── Textarea: Notes / Vision ───────────────────────────────────
+  notesTextarea.addEventListener('input', () => {
+    state.notes = notesTextarea.value;
+
+    // Update character counter
+    const len = state.notes.length;
+    const max = parseInt(notesTextarea.getAttribute('maxlength')) || 320;
+    if (charCounter) {
+      charCounter.textContent = `${len} / ${max}`;
+      // Near-limit styling
+      if (len > max - 40) {
+        charCounter.classList.add('is-near-limit');
+      } else {
+        charCounter.classList.remove('is-near-limit');
+      }
+    }
+
+    updateSlatePreview();
+  });
+
+  // ─── WhatsApp CTA Click ─────────────────────────────────────────
+  waBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const url = buildWhatsAppUrl();
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+
+  // ─── Copy Brief to Clipboard ────────────────────────────────────
+  if (copyBriefBtn) {
+    const originalLabel = copyBriefBtn.querySelector('.copy-btn-label');
+    const originalText  = originalLabel ? originalLabel.textContent : 'Copy Brief Text';
+
+    copyBriefBtn.addEventListener('click', async () => {
+      const text = buildWhatsAppMessage();
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          // Fallback for older browsers
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+        }
+
+        // Success feedback
+        copyBriefBtn.classList.add('is-copied');
+        if (originalLabel) originalLabel.textContent = 'Copied!';
+
+        // Reset after 2s
+        setTimeout(() => {
+          copyBriefBtn.classList.remove('is-copied');
+          if (originalLabel) originalLabel.textContent = originalText;
+        }, 2000);
+
+      } catch (err) {
+        console.error('[Phase 3] Copy failed:', err);
+        if (originalLabel) {
+          originalLabel.textContent = 'Failed to copy';
+          setTimeout(() => {
+            originalLabel.textContent = originalText;
+          }, 2000);
+        }
+      }
+    });
+  }
+
+  // ─── Initialize: Render First State ─────────────────────────────
+  updateSlatePreview();
+
+  // Set initial char counter
+  if (charCounter) {
+    charCounter.textContent = '0 / 320';
+  }
+
+  console.log('[Phase 3] Scope catalog initialized successfully.');
+})();
+
