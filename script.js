@@ -330,46 +330,46 @@ const isMobile = () => window.innerWidth < 768;
 /* ─── Curated reels data (rendered into the horizontal track) ─────── */
 const REELS = [
   {
-    title: 'Night Run // Erode Bypass',
-    specs: '4K 60FPS • MOBILE RIG',
-    category: 'automotive',
-    cover: './assets/covers/reel-01.jpg',
-    instagramUrl: 'https://www.instagram.com/low_key.studio',
+    title: 'Wedding',
+    specs: 'MOBILE CINEMA · EVENT STORY',
+    category: 'wedding',
+    cover: './asset/reel%201.jpeg',
+    instagramUrl: 'https://www.instagram.com/reel/DdB59CjtFrh/',
   },
   {
-    title: 'Temple Town Monsoons',
-    specs: 'LOG PROFILE • HANDHELD',
-    category: 'commercial',
-    cover: './assets/covers/reel-02.jpg',
-    instagramUrl: 'https://www.instagram.com/low_key.studio',
+    title: 'Wedding',
+    specs: 'CANDID FRAMES · NATURAL LIGHT',
+    category: 'wedding',
+    cover: './asset/reel%202.jpeg',
+    instagramUrl: 'https://www.instagram.com/reel/DZAhBDfNRUq/',
   },
   {
-    title: 'Velvet & Brass // Sangeet Cut',
-    specs: 'GIMBAL • NATURAL LIGHT',
-    category: 'events',
-    cover: './assets/covers/reel-03.jpg',
-    instagramUrl: 'https://www.instagram.com/low_key.studio',
+    title: 'Baby Shower',
+    specs: 'INTIMATE MOMENTS · COLOR GRADED',
+    category: 'baby-shower',
+    cover: './asset/reel%203.jpeg',
+    instagramUrl: 'https://www.instagram.com/reel/Dc5BsQ0Nq-7/',
   },
   {
-    title: 'Apex Apex // Hill Climb Spec',
-    specs: '120FPS SLO-MO • SOUND DESIGN',
-    category: 'automotive',
-    cover: './assets/covers/reel-04.jpg',
-    instagramUrl: 'https://www.instagram.com/low_key.studio',
+    title: 'Reception',
+    specs: 'LOW-LIGHT · DYNAMIC TRANSITIONS',
+    category: 'reception',
+    cover: './asset/reel%204.jpeg',
+    instagramUrl: 'https://www.instagram.com/reel/DdY3T9Kurqz/',
   },
   {
-    title: 'Filter Kaapi & Morning Mist',
-    specs: 'MACRO • COLOR GRADED',
-    category: 'commercial',
-    cover: './assets/covers/reel-05.jpg',
-    instagramUrl: 'https://www.instagram.com/low_key.studio',
+    title: 'Birthday Function',
+    specs: 'HIGH-ENERGY · RHYTHM CUT',
+    category: 'birthday',
+    cover: './asset/reel%205.jpeg',
+    instagramUrl: 'https://www.instagram.com/reel/DYcC0nqNuD2/',
   },
   {
-    title: 'Afterhours // Neon Portrait',
-    specs: 'LOW-LIGHT • ANAMORPHIC LENS',
-    category: 'events',
-    cover: './assets/covers/reel-06.jpg',
-    instagramUrl: 'https://www.instagram.com/low_key.studio',
+    title: 'Inauguration Ceremony',
+    specs: 'BRAND LAUNCH · DOCUMENTARY CUT',
+    category: 'inauguration',
+    cover: './asset/reel%206.jpeg',
+    instagramUrl: 'https://www.instagram.com/reel/Df1UyGmNwt0/',
   },
 ];
 
@@ -377,8 +377,6 @@ const REELS = [
 (function renderReels() {
   const grid = document.getElementById('reels-grid');
   if (!grid) return;
-
-  const countEl = document.querySelector('.filter-count');
 
   const buildCard = (reel, index) => {
     const article = document.createElement('article');
@@ -458,9 +456,6 @@ const REELS = [
       grid.appendChild(buildCard(reel, index));
     });
 
-    if (countEl) {
-      countEl.textContent = `(${filtered.length.toString().padStart(2, '0')})`;
-    }
     updateButtonStates();
   };
 
@@ -767,7 +762,7 @@ const REELS = [
 
   // ─── Reactive State ─────────────────────────────────────────────
   const state = {
-    category: 'Wedding / Sangeet',  // matches the default is-selected pill
+    category: 'Wedding',            // matches the default is-selected pill
     days:     '2',                  // matches the default is-selected pill
     reels:    '5+',                 // matches the default is-selected pill
     notes:    '',                   // empty by default
