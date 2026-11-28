@@ -155,6 +155,7 @@
               alt="low_key.studio founder portrait"
               class="portrait-img"
               loading="lazy"
+              onerror="this.style.display='none'"
             />
             <!-- Dark styled fallback placeholder when image is absent -->
             <div class="portrait-fallback" aria-hidden="true">
@@ -395,6 +396,22 @@
             </div>
           </div>
 
+          <!-- Step 05: Reference / Example Reel Link (Optional) -->
+          <div class="control-group">
+            <label class="control-label" for="shoot-reference">
+              <span class="control-step">05</span>
+              REFERENCE / EXAMPLE REEL LINK <span class="control-optional">(OPTIONAL)</span>
+            </label>
+            <div class="input-wrap">
+              <input
+                id="shoot-reference"
+                type="url"
+                placeholder="https://instagram.com/low_key.studio/reel/XXXXX or any reel link"
+                maxlength="256"
+              />
+            </div>
+          </div>
+
         </div><!-- /.scope-controls -->
 
         <!-- ── RIGHT: Live receipt / brief slate ──── -->
@@ -466,39 +483,49 @@
   </section>
 
   <!-- ═══════════════════════════════════════════
-       03 // CLIENT MEDIA DROP (Phase 4 shell)
+       STUDIO FOOTER — Minimalist Dark Close
   ════════════════════════════════════════════ -->
-  <section id="upload" aria-labelledby="upload-heading">
+  <footer id="studio-footer" aria-labelledby="studio-footer-heading">
     <div class="section-inner">
-      <header class="section-header">
-        <span class="section-index" aria-hidden="true">03</span>
-        <h2 class="section-title" id="upload-heading">CLIENT MEDIA DROP</h2>
-        <p class="section-subtitle">
-          A secure, private portal for clients to receive deliverables, reference material, and project assets directly—no link expiry.
-        </p>
-      </header>
+      <h2 id="studio-footer-heading" class="visually-hidden">low_key.studio — contact &amp; quick links</h2>
+      <p class="studio-copy">&copy; 2026 low_key.studio. All rights reserved.</p>
 
-      <!-- Phase 4 placeholder -->
-      <div class="placeholder-upload-zone">
-        <div class="upload-icon" aria-hidden="true">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
-            <polyline points="17 8 12 3 7 8"/>
-            <line x1="12" y1="3" x2="12" y2="15"/>
-          </svg>
-        </div>
-        <p class="upload-placeholder-text">Client-exclusive media drop zone</p>
-        <p class="upload-placeholder-sub">Secure file delivery portal — ready for your projects.</p>
-      </div>
-
-      <p class="phase-note">
-        <span class="phase-tag">Phase 4</span>
-        Encrypted client portal with password-protected galleries and direct download landing here.
-      </p>
+      <!-- Studio contact links -->
+      <ul class="studio-links" role="list">
+        <li>
+          <a
+            href="https://wa.me/919487354961?text=Hi%20low_key.studio%2C%20I%20want%20to%20book%20a%20shoot."
+            class="studio-wa"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Contact low_key.studio on WhatsApp"
+          >
+            +91 94873 54961
+          </a>
+        </li>
+        <li>
+          <a href="mailto:hello@lowkey.studio" class="studio-mail" aria-label="Email low_key.studio">
+            hello@lowkey.studio
+          </a>
+        </li>
+        <!-- TODO: Swap in real Instagram URL/handle -->
+        <li>
+          <a href="#" class="studio-ig" aria-label="low_key.studio on Instagram" data-ig-placeholder="true">
+            @low_key.studio
+          </a>
+        </li>
+        <li class="studio-anchor">
+          <a href="#hero">Home</a>
+          <a href="#founder">Founder</a>
+          <a href="#work">Selected Reels</a>
+          <a href="#pricing">Build Your Shoot</a>
+        </li>
+      </ul>
     </div>
-  </section>
+  </footer>
 
   <!-- ═══════════════════════════════════════════
+
        FOOTER
   ════════════════════════════════════════════ -->
   <footer id="site-footer" role="contentinfo">

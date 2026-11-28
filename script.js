@@ -746,6 +746,7 @@ const REELS = [
   const daysButtons     = document.querySelectorAll('[data-group="shoot-days"] .scope-pill');
   const reelsButtons    = document.querySelectorAll('[data-group="reels-count"] .scope-pill');
   const notesTextarea   = document.getElementById('shoot-description');
+  const referenceInput  = document.getElementById('shoot-reference');
   const charCounter     = document.getElementById('char-counter');
 
   // Live preview elements
@@ -770,6 +771,7 @@ const REELS = [
     days:     '2',                  // matches the default is-selected pill
     reels:    '5+',                 // matches the default is-selected pill
     notes:    '',                   // empty by default
+    reference: '',                  // optional reference reel link
   };
 
   // ─── Helper: Toggle Active State ───────────────────────────────
@@ -785,12 +787,15 @@ const REELS = [
   // ─── Build WhatsApp Message Text ────────────────────────────────
   const buildWhatsAppMessage = () => {
     const notesDisplay = state.notes.trim() || 'Open to creative direction';
+    const referenceLine = state.reference.trim()
+      ? `\n• Reference / Example Reel: ${state.reference.trim()}`
+      : '';
     return `Hey low_key.studio! I'd like to discuss a custom shoot:
 
 • Category: ${state.category}
 • Shoot Duration: ${state.days} Day(s)
 • Reels Deliverable: ${state.reels} Reel(s)
-• Brief / Vision: ${notesDisplay}`;
+• Brief / Vision: ${notesDisplay}${referenceLine}`;
   };
 
   // ─── Build WhatsApp URL ─────────────────────────────────────────
@@ -871,6 +876,12 @@ const REELS = [
       }
     }
 
+    updateSlatePreview();
+  });
+
+  // ─── Reference / Example Reel Link Input ────────────────────────
+  referenceInput.addEventListener('input', () => {
+    state.reference = referenceInput.value;
     updateSlatePreview();
   });
 
