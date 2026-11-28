@@ -1219,17 +1219,87 @@ a {
   margin-left: 0.2em;
 }
 
-/* ─── Reels Grid ──────────────────────────────────────────────── */
-.reels-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.75rem;
+/* ─── Horizontal Reels Track ──────────────────────────────────── */
+.reel-track-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-/* ─── Reel Card ───────────────────────────────────────────────── */
-.reel-card {
-  aspect-ratio: 9 / 16;
+/* Scrollable single-row flex track */
+.reels-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.5rem 0;
+}
+
+.reels-grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.reels-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.reels-grid::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+/* Scroll arrows */
+.reel-scroll-btn {
   position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reel-scroll-btn:hover {
+  background: var(--text-primary);
+  color: #080809;
+  border-color: var(--text-primary);
+}
+
+.reel-scroll-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+.reel-scroll-prev { margin-left: -0.25rem; }
+.reel-scroll-next { margin-right: -0.25rem; }
+
+/* ─── Reel Card (horizontal track) ────────────────────────────── */
+.reel-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(320px, 92vw);
+  aspect-ratio: 9 / 16;
   border-radius: 14px;
   overflow: hidden;
   background: var(--bg-elevated);
@@ -1239,6 +1309,7 @@ a {
     transform    0.45s var(--ease-cinema),
     border-color 0.35s ease;
   outline: none;
+  scroll-snap-align: start;
   /* Card is filtered in/out — manage visibility via JS class */
 }
 
@@ -1275,6 +1346,79 @@ a {
 .reel-card-inner {
   position: absolute;
   inset: 0;
+}
+
+/* ─── Reel Cover (image replacing video) ────────────────────────── */
+.reel-cover-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.reel-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s var(--ease-cinema);
+}
+
+.reel-card:hover .reel-cover {
+  transform: scale(1.04);
+}
+
+/* Dark styled fallback placeholder when cover image is absent */
+.reel-cover-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: radial-gradient(
+    ellipse at 40% 30%,
+    rgba(26, 18, 8, 0.35) 0%,
+    rgba(13, 13, 16, 0.45) 55%,
+    rgba(8, 8, 9, 0.75) 100%
+  );
+  opacity: 1;
+  pointer-events: none;
+}
+
+.reel-cover-reticle {
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  position: relative;
+}
+
+.reel-cover-reticle::before,
+.reel-cover-reticle::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.08);
+  left: 8px;
+  right: 8px;
+  height: 7px;
+}
+
+.reel-cover-reticle::before { top: -12px; }
+.reel-cover-reticle::after  { bottom: -12px; }
+
+.reel-cover-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 0.25em 0.65em;
+  background: rgba(8, 8, 9, 0.6);
 }
 
 /* ─── Video Element ───────────────────────────────────────────── */
@@ -1720,8 +1864,7 @@ a {
 /* ─── Grid Responsive Breakpoints ─────────────────────────────── */
 @media (max-width: 1023px) {
   .reels-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
+    gap: 1rem;
   }
 
   /* Lightbox: stack on tablet */
@@ -1744,8 +1887,7 @@ a {
 
 @media (max-width: 639px) {
   .reels-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1rem;
   }
 
   .work-header {

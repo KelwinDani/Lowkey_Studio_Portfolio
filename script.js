@@ -327,6 +327,184 @@ const isMobile = () => window.innerWidth < 768;
    Video Fallbacks · Autoplay Observer · Filter · Lightbox
    ════════════════════════════════════════════════════════════════ */
 
+/* ─── Curated reels data (rendered into the horizontal track) ─────── */
+const REELS = [
+  {
+    title: 'Night Run // Erode Bypass',
+    specs: '4K 60FPS • MOBILE RIG',
+    category: 'automotive',
+    cover: './assets/covers/reel-01.jpg',
+    instagramUrl: 'https://www.instagram.com/low_key.studio',
+  },
+  {
+    title: 'Temple Town Monsoons',
+    specs: 'LOG PROFILE • HANDHELD',
+    category: 'commercial',
+    cover: './assets/covers/reel-02.jpg',
+    instagramUrl: 'https://www.instagram.com/low_key.studio',
+  },
+  {
+    title: 'Velvet & Brass // Sangeet Cut',
+    specs: 'GIMBAL • NATURAL LIGHT',
+    category: 'events',
+    cover: './assets/covers/reel-03.jpg',
+    instagramUrl: 'https://www.instagram.com/low_key.studio',
+  },
+  {
+    title: 'Apex Apex // Hill Climb Spec',
+    specs: '120FPS SLO-MO • SOUND DESIGN',
+    category: 'automotive',
+    cover: './assets/covers/reel-04.jpg',
+    instagramUrl: 'https://www.instagram.com/low_key.studio',
+  },
+  {
+    title: 'Filter Kaapi & Morning Mist',
+    specs: 'MACRO • COLOR GRADED',
+    category: 'commercial',
+    cover: './assets/covers/reel-05.jpg',
+    instagramUrl: 'https://www.instagram.com/low_key.studio',
+  },
+  {
+    title: 'Afterhours // Neon Portrait',
+    specs: 'LOW-LIGHT • ANAMORPHIC LENS',
+    category: 'events',
+    cover: './assets/covers/reel-06.jpg',
+    instagramUrl: 'https://www.instagram.com/low_key.studio',
+  },
+];
+
+/* ─── Render reels from REELS array into the horizontal track ─────── */
+(function renderReels() {
+  const grid = document.getElementById('reels-grid');
+  if (!grid) return;
+
+  const countEl = document.querySelector('.filter-count');
+
+  const buildCard = (reel, index) => {
+    const article = document.createElement('article');
+    article.className = 'reel-card';
+    article.dataset.category = reel.category;
+    article.dataset.title = reel.title;
+    article.dataset.specs = reel.specs;
+    article.tabIndex = 0;
+    article.role = 'button';
+    article.ariaLabel = `Open ${reel.title} on Instagram`;
+    article.style.scrollSnapAlign = 'start';
+
+    article.innerHTML = `
+      <div class="reel-card-inner">
+        <div class="reel-cover-wrap">
+          <img
+            class="reel-cover"
+            src="${reel.cover}"
+            alt="${reel.title}"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="reel-cover-fallback" aria-hidden="true">
+            <div class="reel-cover-reticle"></div>
+            <span class="reel-cover-badge">COVER ${index + 1}</span>
+          </div>
+        </div>
+        <div class="reel-hud-top">
+          <span class="reel-duration">9:16</span>
+        </div>
+        <div class="reel-hud-bottom">
+          <div class="reel-scrim"></div>
+          <div class="reel-meta">
+            <span class="reel-tech-tag">${reel.specs}</span>
+            <h3 class="reel-title-card">${reel.title}</h3>
+            <span class="reel-watch-cue">Open on Instagram ↗</span>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Toggle cover image vs. dark fallback placeholder
+    const coverImg = article.querySelector('.reel-cover');
+    const coverFallback = article.querySelector('.reel-cover-fallback');
+    coverImg.addEventListener('load', () => {
+      coverFallback.style.display = 'none';
+    }, { once: true });
+    coverImg.addEventListener('error', () => {
+      coverImg.style.display = 'none';
+      coverFallback.style.display = 'flex';
+    }, { once: true });
+    // Cover already cached/complete before listener attached
+    if (coverImg.complete && coverImg.naturalHeight === 0) {
+      coverImg.dispatchEvent(new Event('error'));
+    }
+
+    // Open Instagram URL in a new tab
+    const openInstagram = () => {
+      window.open(reel.instagramUrl, '_blank', 'noopener,noreferrer');
+    };
+    article.addEventListener('click', openInstagram);
+    article.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openInstagram();
+      }
+    });
+
+    return article;
+  };
+
+  const render = (filter) => {
+    grid.innerHTML = '';
+    const filtered = filter === 'all' ? REELS : REELS.filter((r) => r.category === filter);
+
+    filtered.forEach((reel, index) => {
+      grid.appendChild(buildCard(reel, index));
+    });
+
+    if (countEl) {
+      countEl.textContent = `(${filtered.length.toString().padStart(2, '0')})`;
+    }
+    updateButtonStates();
+  };
+
+  // Scroll arrow buttons
+  const prevBtn = document.querySelector('.reel-scroll-prev');
+  const nextBtn = document.querySelector('.reel-scroll-next');
+  const SCROLL_STEP = 360;
+
+  const updateButtonStates = () => {
+    const atStart = grid.scrollLeft <= 1;
+    const atEnd = grid.scrollLeft >= grid.scrollWidth - grid.clientWidth - 1;
+    if (prevBtn) {
+      prevBtn.disabled = atStart;
+      prevBtn.setAttribute('aria-disabled', String(atStart));
+    }
+    if (nextBtn) {
+      nextBtn.disabled = atEnd;
+      nextBtn.setAttribute('aria-disabled', String(atEnd));
+    }
+  };
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      grid.scrollBy({ left: -SCROLL_STEP, behavior: 'smooth' });
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      grid.scrollBy({ left: SCROLL_STEP, behavior: 'smooth' });
+    });
+  }
+
+  // Keep disabled/dimmed state in sync on scroll and resize
+  grid.addEventListener('scroll', updateButtonStates, { passive: true });
+  window.addEventListener('resize', updateButtonStates, { passive: true });
+  updateButtonStates();
+
+  // Initial render
+  render('all');
+
+  // Expose render globally so the filter pills can re-render
+  window.renderReelsFiltered = render;
+})();
+
 /* ─── P2.1  PER-CARD VIDEO ERROR FALLBACK ─────────────────────── */
 (function initReelVideoFallbacks() {
   document.querySelectorAll('.reel-card').forEach(card => {
@@ -405,14 +583,10 @@ const isMobile = () => window.innerWidth < 768;
   videos.forEach(v => observer.observe(v));
 })();
 
-/* ─── P2.4  CATEGORY FILTER ──────────────────────────────────── */
+/* ─── P2.4  CATEGORY FILTER (re-renders horizontal track) ─────────── */
 (function initReelFilter() {
-  const pills   = document.querySelectorAll('.filter-pill');
-  const cards   = document.querySelectorAll('.reel-card');
-  const grid    = document.getElementById('reels-grid');
-  if (!pills.length || !cards.length) return;
-
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pills = document.querySelectorAll('.filter-pill');
+  if (!pills.length || typeof window.renderReelsFiltered !== 'function') return;
 
   pills.forEach(pill => {
     pill.addEventListener('click', () => {
@@ -426,36 +600,8 @@ const isMobile = () => window.innerWidth < 768;
       pill.classList.add('is-active');
       pill.setAttribute('aria-selected', 'true');
 
-      cards.forEach(card => {
-        const match = filter === 'all' || card.dataset.category === filter;
-        const video = card.querySelector('.reel-video');
-
-        if (!match) {
-          // Pause video on hidden cards to save bandwidth
-          if (video) video.pause();
-
-          if (reduced) {
-            card.classList.add('is-hidden');
-          } else {
-            card.classList.add('is-filtering');
-            card.classList.remove('is-visible', 'is-hidden');
-            // Wait for transition then hide from layout
-            const onEnd = () => {
-              card.classList.add('is-hidden');
-              card.classList.remove('is-filtering');
-            };
-            card.addEventListener('transitionend', onEnd, { once: true });
-          }
-        } else {
-          card.classList.remove('is-hidden', 'is-filtering');
-          // Trigger reflow so transition animates from filtered state
-          if (!reduced) {
-            card.classList.remove('is-visible');
-            void card.offsetWidth; // reflow
-            card.classList.add('is-visible');
-          }
-        }
-      });
+      // Re-render the horizontal track with the filtered set
+      window.renderReelsFiltered(filter);
     });
   });
 })();
@@ -550,24 +696,6 @@ const isMobile = () => window.innerWidth < 768;
       lastFocused = null;
     }
   };
-
-  /* ── Card click → open ── */
-  cards.forEach(card => {
-    // Click
-    card.addEventListener('click', e => {
-      // Don't open if user clicked the audio button
-      if (e.target.closest('.reel-audio-btn')) return;
-      openLightbox(card);
-    });
-
-    // Keyboard: Enter / Space
-    card.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openLightbox(card);
-      }
-    });
-  });
 
   /* ── Close triggers ── */
   if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
