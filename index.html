@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="low_key.studio — mobile videography, cinematic reels, and visual storytelling based in Tamil Nadu, India." />
+  <meta name="theme-color" content="#080809" />
+
+  <title>low_key.studio — Cinematic Mobile Reels, Tamil Nadu</title>
+
+  <!-- Google Fonts: preconnect then load -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════════ -->
+  <header id="site-header" role="banner">
+    <nav class="nav-inner" aria-label="Primary navigation">
+
+      <!-- Brand -->
+      <a href="#hero" class="brand-logo" aria-label="low_key.studio — home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        low_key.studio
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="nav-links" role="list">
+        <li><a href="#work" class="nav-link">01&nbsp;/&nbsp;Work</a></li>
+        <li><a href="#pricing" class="nav-link">02&nbsp;/&nbsp;Pricing</a></li>
+        <li><a href="#upload" class="nav-link">03&nbsp;/&nbsp;Client Drop</a></li>
+        <li>
+          <a
+            href="https://wa.me/919487354961?text=Hi%20low_key.studio%2C%20I%27d%20like%20to%20enquire%20about%20a%20shoot."
+            class="nav-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Book a shoot via WhatsApp"
+          >Book Shoot</a>
+        </li>
+      </ul>
+
+      <!-- Hamburger (mobile) -->
+      <button
+        class="hamburger"
+        id="hamburger"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Open navigation menu"
+      >
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <ul class="drawer-links" role="list">
+        <li style="--i:0"><a href="#work" class="drawer-link">01 / Work</a></li>
+        <li style="--i:1"><a href="#pricing" class="drawer-link">02 / Pricing</a></li>
+        <li style="--i:2"><a href="#upload" class="drawer-link">03 / Client Drop</a></li>
+      </ul>
+      <a
+        href="https://wa.me/919487354961?text=Hi%20low_key.studio%2C%20I%27d%20like%20to%20enquire%20about%20a%20shoot."
+        class="drawer-whatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="--i:3"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Book a Shoot via WhatsApp
+      </a>
+      <p class="drawer-location">Tamil Nadu, India</p>
+    </nav>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════ -->
+  <section id="hero" aria-label="Hero — low_key.studio">
+
+    <!-- Full-bleed media layer -->
+    <div class="hero-media" aria-hidden="true">
+      <img
+        id="hero-image"
+        src="assets/hero-opening.jpg"
+        alt="low_key.studio signature cinematic frame"
+        fetchpriority="high"
+        draggable="false"
+      />
+    </div>
+
+    <!-- Vignette scrim -->
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <!-- Top metadata strip -->
+    <div class="hero-meta-top" aria-hidden="true">
+      <span class="meta-location">TAMIL NADU&nbsp;// MOBILE CINEMA &amp; REELS</span>
+      <span class="meta-tag">SHOT ON MOBILE&nbsp;•&nbsp;GRADED FOR IMPACT</span>
+    </div>
+
+    <!-- Kinetic typography stack -->
+    <div class="hero-kinetic-stack" aria-label="Raw Frames. Low Key. Pure Story.">
+      <div class="kinetic-line" data-scroll-dir="-1" aria-hidden="true">RAW FRAMES</div>
+      <div class="kinetic-line kinetic-stroke" data-scroll-dir="1" aria-hidden="true">LOW KEY</div>
+      <div class="kinetic-line" data-scroll-dir="-1" aria-hidden="true">PURE STOR<span class="amber-dot">Y</span><span class="amber-period">.</span></div>
+    </div>
+
+    <!-- Bottom footer bar -->
+    <div class="hero-footer">
+      <p class="hero-statement">
+        Crafting moody mobile reels, brand visuals, and high-retention edits across Tamil Nadu—built around your story, never cookie-cutter templates.
+      </p>
+      <div class="hero-cta-group">
+        <a href="#work" class="hero-cta-link">
+          Explore Selected Reels
+          <svg class="cta-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 3v10M3 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="scroll-indicator" aria-hidden="true">
+          <div class="scroll-line"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       01 // SELECTED REELS (Phase 2 shell)
+  ════════════════════════════════════════════ -->
+  <section id="work" aria-labelledby="work-heading">
+    <div class="section-inner">
+      <header class="section-header">
+        <span class="section-index" aria-hidden="true">01</span>
+        <h2 class="section-title" id="work-heading">SELECTED REELS</h2>
+        <p class="section-subtitle">
+          A curated showcase of brand films, wedding cinematics, content reels, and short-form storytelling from across Tamil Nadu.
+        </p>
+      </header>
+
+      <!-- Phase 2 placeholder -->
+      <div class="placeholder-grid" aria-label="Reel gallery — coming in Phase 2">
+        <div class="placeholder-card">
+          <div class="placeholder-thumb">
+            <span class="placeholder-label">Brand Reel</span>
+          </div>
+          <p class="placeholder-meta">CLIENT PROJECT · TN 2026</p>
+        </div>
+        <div class="placeholder-card">
+          <div class="placeholder-thumb">
+            <span class="placeholder-label">Wedding Film</span>
+          </div>
+          <p class="placeholder-meta">CLIENT PROJECT · TN 2026</p>
+        </div>
+        <div class="placeholder-card">
+          <div class="placeholder-thumb">
+            <span class="placeholder-label">Content Reel</span>
+          </div>
+          <p class="placeholder-meta">CLIENT PROJECT · TN 2026</p>
+        </div>
+        <div class="placeholder-card">
+          <div class="placeholder-thumb">
+            <span class="placeholder-label">Short Film</span>
+          </div>
+          <p class="placeholder-meta">CLIENT PROJECT · TN 2026</p>
+        </div>
+      </div>
+
+      <p class="phase-note">
+        <span class="phase-tag">Phase 2</span>
+        Reel gallery with embedded video, project metadata, and category filters drops here.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       02 // CUSTOM PRICING (Phase 3 shell)
+  ════════════════════════════════════════════ -->
+  <section id="pricing" aria-labelledby="pricing-heading">
+    <div class="section-inner">
+      <header class="section-header">
+        <span class="section-index" aria-hidden="true">02</span>
+        <h2 class="section-title" id="pricing-heading">CUSTOM PRICING</h2>
+        <p class="section-subtitle">
+          Transparent, no-surprise packages for brands, creators, and individuals who value cinematic quality on mobile.
+        </p>
+      </header>
+
+      <!-- Phase 3 placeholder -->
+      <div class="placeholder-pricing-row">
+        <div class="placeholder-tier">
+          <p class="tier-label">Starter Reel</p>
+          <p class="tier-price">From ₹3,999</p>
+          <p class="tier-note">Perfect for content creators &amp; social media drops.</p>
+        </div>
+        <div class="placeholder-tier tier-featured">
+          <p class="tier-label">Brand Film</p>
+          <p class="tier-price">From ₹9,999</p>
+          <p class="tier-note">Full cinematic production for businesses &amp; launches.</p>
+        </div>
+        <div class="placeholder-tier">
+          <p class="tier-label">Wedding Cinema</p>
+          <p class="tier-price">Custom Quote</p>
+          <p class="tier-note">Narrative wedding films crafted around your moments.</p>
+        </div>
+      </div>
+
+      <p class="phase-note">
+        <span class="phase-tag">Phase 3</span>
+        Interactive pricing table with add-ons, comparison toggles, and inline WhatsApp quote request lands here.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       03 // CLIENT MEDIA DROP (Phase 4 shell)
+  ════════════════════════════════════════════ -->
+  <section id="upload" aria-labelledby="upload-heading">
+    <div class="section-inner">
+      <header class="section-header">
+        <span class="section-index" aria-hidden="true">03</span>
+        <h2 class="section-title" id="upload-heading">CLIENT MEDIA DROP</h2>
+        <p class="section-subtitle">
+          A secure, private portal for clients to receive deliverables, reference material, and project assets directly—no link expiry.
+        </p>
+      </header>
+
+      <!-- Phase 4 placeholder -->
+      <div class="placeholder-upload-zone">
+        <div class="upload-icon" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <p class="upload-placeholder-text">Client-exclusive media drop zone</p>
+        <p class="upload-placeholder-sub">Secure file delivery portal — ready for your projects.</p>
+      </div>
+
+      <p class="phase-note">
+        <span class="phase-tag">Phase 4</span>
+        Encrypted client portal with password-protected galleries and direct download landing here.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════ -->
+  <footer id="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#hero" class="footer-logo" aria-label="low_key.studio — back to top">low_key.studio</a>
+        <p class="footer-location">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          Tamil Nadu, India
+        </p>
+      </div>
+
+      <div class="footer-contact">
+        <a
+          href="https://wa.me/919487354961?text=Hi%20low_key.studio%2C%20I%27d%20like%20to%20enquire%20about%20a%20shoot."
+          class="footer-whatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Contact low_key.studio on WhatsApp"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          +91 94873 54961
+        </a>
+      </div>
+
+      <p class="footer-copy">&copy; 2026 low_key.studio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
