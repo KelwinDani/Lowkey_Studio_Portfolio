@@ -954,3 +954,684 @@ a {
     transform: scale(1.06) !important;
   }
 }
+
+/* ════════════════════════════════════════════════════════════════
+   PHASE 2 — SELECTED REELS SHOWCASE
+   Work Header · Filter Bar · Reels Grid · Cards · Lightbox
+   ════════════════════════════════════════════════════════════════ */
+
+/* ─── Work Section Header ─────────────────────────────────────── */
+.work-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.work-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Override base section-title for work heading */
+.work-title {
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin-bottom: 0; /* no subtitle here */
+}
+
+/* ─── Filter Pills ────────────────────────────────────────────── */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.filter-pill {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    background-color 0.3s var(--ease-cinema),
+    color 0.3s var(--ease-cinema),
+    border-color 0.3s var(--ease-cinema);
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.filter-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.filter-pill.is-active {
+  background: var(--text-primary);
+  color: #080809;
+  border-color: var(--text-primary);
+}
+
+.filter-count {
+  opacity: 0.65;
+  margin-left: 0.2em;
+}
+
+/* ─── Reels Grid ──────────────────────────────────────────────── */
+.reels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+/* ─── Reel Card ───────────────────────────────────────────────── */
+.reel-card {
+  aspect-ratio: 9 / 16;
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition:
+    transform    0.45s var(--ease-cinema),
+    border-color 0.35s ease;
+  outline: none;
+  /* Card is filtered in/out — manage visibility via JS class */
+}
+
+.reel-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-hover);
+}
+
+.reel-card:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 3px;
+}
+
+/* Filter hide/show states */
+.reel-card.is-hidden {
+  display: none;
+}
+
+.reel-card.is-filtering {
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+}
+
+.reel-card.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity    0.4s var(--ease-cinema),
+    transform  0.4s var(--ease-cinema),
+    border-color 0.35s ease;
+}
+
+/* Inner wrapper fills entire card */
+.reel-card-inner {
+  position: absolute;
+  inset: 0;
+}
+
+/* ─── Video Element ───────────────────────────────────────────── */
+.reel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* When video errors, JS adds .has-error to .reel-card-inner */
+.reel-card-inner.has-error .reel-video {
+  display: none;
+}
+
+.reel-card-inner.has-error .reel-fallback {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ─── Fallback Poster ─────────────────────────────────────────── */
+.reel-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 40% 30%,
+    var(--grad-a, #1a1208) 0%,
+    var(--grad-b, #0d0d10) 50%,
+    var(--grad-c, #080809) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  transition: opacity 0.3s ease;
+}
+
+/* Film frame reticle — pure CSS */
+.reel-fallback-reticle {
+  width: 64px;
+  height: 64px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 2px;
+  position: relative;
+}
+
+.reel-fallback-reticle::before,
+.reel-fallback-reticle::after {
+  content: '';
+  position: absolute;
+  background: rgba(255,255,255,0.08);
+}
+
+/* Horizontal sprocket strips */
+.reel-fallback-reticle::before {
+  inset: -10px 6px;
+  height: 6px;
+  top: -10px;
+}
+
+.reel-fallback-reticle::after {
+  inset: -10px 6px;
+  height: 6px;
+  top: auto;
+  bottom: -10px;
+}
+
+/* Corner cross-hair marks */
+.reel-fallback::before {
+  content: '';
+  position: absolute;
+  inset: 24px;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.reel-fallback-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 0.25em 0.65em;
+}
+
+/* ─── Top HUD (duration + audio toggle) ──────────────────────── */
+.reel-hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem;
+  /* Fade in on hover */
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.reel-card:hover .reel-hud-top,
+.reel-card:focus-visible .reel-hud-top {
+  opacity: 1;
+}
+
+.reel-duration {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  background: rgba(8, 8, 9, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 0.25em 0.55em;
+  line-height: 1;
+}
+
+/* Audio toggle button */
+.reel-audio-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: rgba(8, 8, 9, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50%;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reel-audio-btn:hover {
+  background: rgba(229, 169, 60, 0.2);
+  border-color: rgba(229, 169, 60, 0.5);
+}
+
+/* Show/hide the correct icon based on muted state */
+.reel-audio-btn[data-muted="true"]  .icon-unmuted { display: none; }
+.reel-audio-btn[data-muted="false"] .icon-muted   { display: none; }
+
+/* ─── Bottom HUD (scrim + meta) ───────────────────────────────── */
+.reel-hud-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+}
+
+.reel-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(8, 8, 9, 0.88) 100%);
+  pointer-events: none;
+}
+
+.reel-meta {
+  position: relative;
+  z-index: 1;
+  padding: 2.5rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.reel-tech-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-amber);
+  line-height: 1;
+}
+
+.reel-title-card {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.reel-watch-cue {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.reel-card:hover .reel-watch-cue,
+.reel-card:focus-visible .reel-watch-cue {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Lightbox Modal ──────────────────────────────────────────── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gutter);
+}
+
+/* hidden: no display; not-hidden: visible */
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox[aria-hidden="false"] {
+  display: flex;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 6, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  cursor: pointer;
+  /* Animate in/out */
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-cinema);
+}
+
+.lightbox.is-open .lightbox-backdrop {
+  opacity: 1;
+}
+
+.lightbox-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  max-height: calc(100svh - 4rem);
+  /* Animate in */
+  opacity: 0;
+  transform: scale(0.95) translateY(12px);
+  transition:
+    opacity   0.4s var(--ease-cinema),
+    transform 0.4s var(--ease-cinema);
+}
+
+.lightbox.is-open .lightbox-stage {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Close button */
+.lightbox-close {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: rgba(8, 8, 9, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lightbox-close:hover {
+  background: rgba(244, 244, 240, 0.12);
+  border-color: var(--border-hover);
+}
+
+/* 9:16 video well */
+.lightbox-video-wrap {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  height: min(80svh, calc(100svw - 2 * var(--gutter) - 300px));
+  max-height: calc(100svh - 4rem);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #050506;
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.lightbox-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Fallback overlay inside lightbox */
+.lightbox-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(ellipse at 50% 40%, #181210 0%, #0d0c10 55%, #050506 100%);
+}
+
+.lightbox-fallback.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-fallback-reticle {
+  width: 72px;
+  height: 72px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 2px;
+  position: relative;
+}
+
+.lightbox-fallback-reticle::before,
+.lightbox-fallback-reticle::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 7px;
+  background: rgba(255,255,255,0.07);
+}
+
+.lightbox-fallback-reticle::before { top: -12px; }
+.lightbox-fallback-reticle::after  { bottom: -12px; }
+
+.lightbox-fallback-text {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-align: center;
+  max-width: 180px;
+  line-height: 1.6;
+}
+
+/* Info panel beside the video */
+.lightbox-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-self: flex-end;
+  padding-bottom: 0.5rem;
+  min-width: 220px;
+  max-width: 300px;
+}
+
+.lightbox-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.lightbox-tech-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-amber);
+}
+
+.lightbox-duration {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 0.15em 0.5em;
+}
+
+.lightbox-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+/* WhatsApp CTA button inside lightbox */
+.lightbox-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--accent-whatsapp);
+  border: 1px solid rgba(37, 211, 102, 0.35);
+  border-radius: 999px;
+  padding: 0.65rem 1.2rem;
+  width: fit-content;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.lightbox-wa-btn:hover {
+  background-color: var(--accent-whatsapp);
+  color: #080809;
+  border-color: var(--accent-whatsapp);
+}
+
+/* ─── Grid Responsive Breakpoints ─────────────────────────────── */
+@media (max-width: 1023px) {
+  .reels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* Lightbox: stack on tablet */
+  .lightbox-stage {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .lightbox-video-wrap {
+    height: min(60svh, 320px);
+    width: auto;
+  }
+
+  .lightbox-info {
+    align-self: flex-start;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .reels-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .work-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filter-bar {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    /* Hide scrollbar but allow scroll */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 2px;
+  }
+
+  .filter-bar::-webkit-scrollbar { display: none; }
+
+  /* Lightbox: full-screen portrait on mobile */
+  .lightbox {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .lightbox-stage {
+    flex-direction: column;
+    width: 100%;
+    max-height: 100svh;
+    overflow-y: auto;
+    border-radius: 20px 20px 0 0;
+    background: var(--bg-elevated);
+    padding: 0;
+    gap: 0;
+  }
+
+  .lightbox-video-wrap {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 20px 20px 0 0;
+    border: none;
+    max-height: 70svh;
+  }
+
+  .lightbox-info {
+    padding: 1.25rem;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    align-self: auto;
+    gap: 0.75rem;
+  }
+
+  /* HUD always visible on touch (no hover) */
+  .reel-hud-top {
+    opacity: 1;
+  }
+
+  .reel-watch-cue {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ─── Reduced motion: disable filter animation ────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .reel-card,
+  .reel-card.is-filtering,
+  .reel-card.is-visible {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .lightbox-stage,
+  .lightbox-backdrop {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

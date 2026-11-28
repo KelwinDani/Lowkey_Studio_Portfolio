@@ -299,3 +299,286 @@ const isMobile = () => window.innerWidth < 768;
   const year = new Date().getFullYear();
   yearEls.forEach(el => { el.textContent = year; });
 })();
+
+/* ════════════════════════════════════════════════════════════════
+   PHASE 2 — REELS SHOWCASE ENGINE
+   Video Fallbacks · Autoplay Observer · Filter · Lightbox
+   ════════════════════════════════════════════════════════════════ */
+
+/* ─── P2.1  PER-CARD VIDEO ERROR FALLBACK ─────────────────────── */
+(function initReelVideoFallbacks() {
+  document.querySelectorAll('.reel-card').forEach(card => {
+    const inner   = card.querySelector('.reel-card-inner');
+    const video   = card.querySelector('.reel-video');
+    const fallback = card.querySelector('.reel-fallback');
+    if (!video || !inner || !fallback) return;
+
+    const applyFallback = () => {
+      inner.classList.add('has-error');
+      fallback.style.opacity = '1';
+      fallback.style.pointerEvents = 'auto';
+    };
+
+    video.addEventListener('error', applyFallback, { once: true });
+
+    // Also catch MediaError when src resolves but codec fails
+    video.addEventListener('stalled', () => {
+      // Give a brief moment for recovery before applying fallback
+      setTimeout(() => {
+        if (video.readyState === 0) applyFallback();
+      }, 2500);
+    }, { once: true });
+
+    // If already errored before script ran (e.g. cached 404)
+    if (video.error) applyFallback();
+  });
+})();
+
+/* ─── P2.2  INLINE AUDIO TOGGLE ──────────────────────────────── */
+(function initReelAudioToggles() {
+  document.querySelectorAll('.reel-audio-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      // Stop propagation so we don't open the lightbox
+      e.stopPropagation();
+
+      const card  = btn.closest('.reel-card');
+      const video = card && card.querySelector('.reel-video');
+      if (!video) return;
+
+      const nowMuted = btn.dataset.muted === 'true';
+      video.muted = nowMuted; // was muted → unmute, was unmuted → mute
+      if (!video.paused) {
+        // ensure video is playing when user toggles audio
+      }
+      const nextMuted = !nowMuted;
+      btn.dataset.muted = String(nextMuted);
+      video.muted = nextMuted;
+      btn.setAttribute('aria-label', nextMuted ? 'Unmute reel audio' : 'Mute reel audio');
+    });
+  });
+})();
+
+/* ─── P2.3  BANDWIDTH-SMART AUTOPLAY (IntersectionObserver) ───── */
+(function initReelAutoplay() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const videos  = document.querySelectorAll('.reel-video');
+  if (!videos.length) return;
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const video = entry.target;
+      // Skip autoplay for reduced-motion users — they click to play in lightbox
+      if (reduced) { video.pause(); return; }
+
+      if (entry.isIntersecting) {
+        video.play().catch(() => {
+          // Browser blocked autoplay — do nothing, card still looks great
+        });
+      } else {
+        video.pause();
+      }
+    });
+  }, { threshold: 0.45 });
+
+  videos.forEach(v => observer.observe(v));
+})();
+
+/* ─── P2.4  CATEGORY FILTER ──────────────────────────────────── */
+(function initReelFilter() {
+  const pills   = document.querySelectorAll('.filter-pill');
+  const cards   = document.querySelectorAll('.reel-card');
+  const grid    = document.getElementById('reels-grid');
+  if (!pills.length || !cards.length) return;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      const filter = pill.dataset.filter;
+
+      // Update ARIA + active class
+      pills.forEach(p => {
+        p.classList.remove('is-active');
+        p.setAttribute('aria-selected', 'false');
+      });
+      pill.classList.add('is-active');
+      pill.setAttribute('aria-selected', 'true');
+
+      cards.forEach(card => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        const video = card.querySelector('.reel-video');
+
+        if (!match) {
+          // Pause video on hidden cards to save bandwidth
+          if (video) video.pause();
+
+          if (reduced) {
+            card.classList.add('is-hidden');
+          } else {
+            card.classList.add('is-filtering');
+            card.classList.remove('is-visible', 'is-hidden');
+            // Wait for transition then hide from layout
+            const onEnd = () => {
+              card.classList.add('is-hidden');
+              card.classList.remove('is-filtering');
+            };
+            card.addEventListener('transitionend', onEnd, { once: true });
+          }
+        } else {
+          card.classList.remove('is-hidden', 'is-filtering');
+          // Trigger reflow so transition animates from filtered state
+          if (!reduced) {
+            card.classList.remove('is-visible');
+            void card.offsetWidth; // reflow
+            card.classList.add('is-visible');
+          }
+        }
+      });
+    });
+  });
+})();
+
+/* ─── P2.5  FULL-SCREEN LIGHTBOX ─────────────────────────────── */
+(function initReelLightbox() {
+  const lightbox      = document.getElementById('reel-lightbox');
+  const backdrop      = document.getElementById('lightbox-backdrop');
+  const closeBtn      = document.getElementById('lightbox-close');
+  const lbVideo       = document.getElementById('lightbox-video');
+  const lbFallback    = document.getElementById('lightbox-fallback');
+  const lbTitle       = document.getElementById('lightbox-title');
+  const lbTechTag     = document.getElementById('lightbox-tech-tag');
+  const lbDuration    = document.getElementById('lightbox-duration');
+  const lbWaCta       = document.getElementById('lightbox-wa-cta');
+  const cards         = document.querySelectorAll('.reel-card');
+
+  if (!lightbox || !lbVideo) return;
+
+  let lastFocused = null; // for focus restoration on close
+
+  /* ── Open ── */
+  const openLightbox = (card) => {
+    const title    = card.dataset.title    || '';
+    const meta     = card.dataset.meta     || '';
+    const duration = card.dataset.duration || '';
+    const src      = card.dataset.src      || '';
+
+    // Populate metadata
+    if (lbTitle)    lbTitle.textContent    = title;
+    if (lbTechTag)  lbTechTag.textContent  = meta;
+    if (lbDuration) lbDuration.textContent = duration;
+
+    // WhatsApp CTA with reel title interpolated
+    if (lbWaCta) {
+      const encoded = encodeURIComponent(title);
+      lbWaCta.href = `https://wa.me/919487354961?text=Hi%20low_key.studio%2C%20I%20loved%20the%20%22${encoded}%22%20reel%20and%20want%20something%20similar.`;
+    }
+
+    // Set video source; handle missing asset gracefully
+    lbVideo.src = src;
+    lbFallback.classList.remove('is-visible');
+
+    lbVideo.addEventListener('error', () => {
+      lbFallback.classList.add('is-visible');
+    }, { once: true });
+
+    // Show the lightbox
+    lightbox.hidden = false;
+    lightbox.removeAttribute('aria-hidden');
+    // Trigger CSS transitions
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        lightbox.classList.add('is-open');
+      });
+    });
+
+    document.body.style.overflow = 'hidden';
+    lastFocused = document.activeElement;
+
+    // Attempt unmuted autoplay inside lightbox
+    lbVideo.muted = false;
+    lbVideo.play().catch(() => {
+      lbVideo.muted = true;
+      lbVideo.play().catch(() => {});
+    });
+
+    // Focus the close button for keyboard users
+    setTimeout(() => closeBtn && closeBtn.focus(), 80);
+  };
+
+  /* ── Close ── */
+  const closeLightbox = () => {
+    lightbox.classList.remove('is-open');
+
+    // Wait for animation before removing from DOM flow
+    lightbox.addEventListener('transitionend', () => {
+      lightbox.hidden = true;
+      lightbox.setAttribute('aria-hidden', 'true');
+    }, { once: true });
+
+    // Pause & reset video
+    lbVideo.pause();
+    lbVideo.src = '';
+    lbFallback.classList.remove('is-visible');
+
+    document.body.style.overflow = '';
+
+    // Return focus
+    if (lastFocused) {
+      lastFocused.focus();
+      lastFocused = null;
+    }
+  };
+
+  /* ── Card click → open ── */
+  cards.forEach(card => {
+    // Click
+    card.addEventListener('click', e => {
+      // Don't open if user clicked the audio button
+      if (e.target.closest('.reel-audio-btn')) return;
+      openLightbox(card);
+    });
+
+    // Keyboard: Enter / Space
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(card);
+      }
+    });
+  });
+
+  /* ── Close triggers ── */
+  if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+
+  if (backdrop) backdrop.addEventListener('click', closeLightbox);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+      closeLightbox();
+    }
+  });
+
+  /* ── Tab-trap inside lightbox (accessibility) ── */
+  lightbox.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const focusable = Array.from(
+      lightbox.querySelectorAll('button, a, [tabindex]:not([tabindex="-1"])')
+    ).filter(el => !el.closest('[hidden]') && el.offsetParent !== null);
+
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last  = focusable[focusable.length - 1];
+
+    if (e.shiftKey) {
+      if (document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else {
+      if (document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+})();
