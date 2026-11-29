@@ -27,10 +27,10 @@
   --font-mono:    'JetBrains Mono', monospace;
 
   /* Fluid Type Scale */
-  --text-hero:  clamp(3.1rem, 11vw, 9.5rem);
-  --text-h2:    clamp(2rem, 5vw, 3.75rem);
-  --text-h3:    clamp(1.2rem, 2.2vw, 1.5rem);
-  --text-body:  clamp(0.95rem, 1.1vw, 1.05rem);
+  --text-hero:  clamp(2.5rem, 15vw, 9.5rem);
+  --text-h2:    clamp(1.75rem, 7vw, 3.75rem);
+  --text-h3:    clamp(1.2rem, 3vw, 1.5rem);
+  --text-body:  clamp(0.9rem, 1.2vw, 1.05rem);
   --text-label: 0.75rem;
 
   /* Layout */
@@ -58,6 +58,7 @@ html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -70,6 +71,7 @@ body {
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  width: 100%;
 }
 
 /* Film grain overlay — inline SVG feTurbulence, no external request */
@@ -240,8 +242,8 @@ a {
   justify-content: center;
   align-items: flex-end;
   gap: 6px;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   background: none;
   border: none;
   cursor: pointer;
@@ -254,7 +256,7 @@ a {
 
 .ham-line {
   display: block;
-  height: 1.5px;
+  height: 2px;
   background-color: var(--text-primary);
   border-radius: 2px;
   transition: transform 0.3s var(--ease-cinema), opacity 0.3s ease, width 0.3s var(--ease-cinema);
@@ -286,20 +288,19 @@ a {
   transform: translateX(100%);
   transition: transform 0.45s var(--ease-cinema);
   will-change: transform;
+  /* Prevent text selection during interaction */
+  user-select: none;
 }
 
 .mobile-drawer:not([hidden]) {
   transform: translateX(0);
+  pointer-events: auto;
 }
 
 /* hidden attribute manages display; override for animation */
 .mobile-drawer[hidden] {
   display: flex;
   pointer-events: none;
-}
-
-.mobile-drawer:not([hidden]) {
-  pointer-events: auto;
 }
 
 .drawer-nav {
@@ -331,13 +332,17 @@ a {
 .drawer-link {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 8vw, 3.5rem);
+  font-size: clamp(2.2rem, 10vw, 3.5rem); /* Scaled up slightly for better impact */
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--text-primary);
   line-height: 1.1;
-  padding: 0.4rem 0;
+  padding: 0.5rem 0;
   transition: color 0.2s ease;
+  /* Ensure tap area is large */
+  min-height: 48px;
+  display: flex;
+  align-items: center;
 }
 
 .drawer-link:hover { color: var(--accent-amber); }
@@ -345,14 +350,15 @@ a {
 .drawer-whatsapp {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.6rem;
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 1rem; /* Increased for readability */
   font-weight: 500;
   color: var(--accent-whatsapp);
   border: 1px solid var(--accent-whatsapp);
   border-radius: 999px;
-  padding: 0.75rem 1.4rem;
+  padding: 0.85rem 1.5rem; /* Larger tap target */
   width: fit-content;
   margin-top: 0.75rem;
   opacity: 0;
@@ -376,11 +382,11 @@ a {
 
 .drawer-location {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin-top: 2rem;
+  margin-top: 2.5rem;
   opacity: 0;
   transition: opacity 0.4s ease 0.32s;
 }
@@ -478,13 +484,14 @@ a {
   padding: 2rem 0;
   pointer-events: none;
   /* Overflow allowed horizontally — parent overflow:hidden contains it */
+  width: 100%;
 }
 
 .kinetic-line {
   font-family:     var(--font-display);
   font-size:       var(--text-hero);
   font-weight:     800;
-  line-height:     0.92;
+  line-height:     0.9; /* Tighter line height for mobile */
   letter-spacing:  -0.04em;
   text-transform:  uppercase;
   white-space:     nowrap;
@@ -516,7 +523,7 @@ a {
 
 .hero-statement {
   max-width: 420px;
-  font-size: clamp(0.88rem, 1.1vw, 1rem);
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
   font-weight: 400;
   line-height: 1.65;
   color: var(--text-secondary);
@@ -584,6 +591,33 @@ a {
   0%   { top: -100%; height: 40%; }
   50%  { top: 60%;   height: 40%; }
   100% { top: 100%;  height: 40%; }
+}
+
+/* Mobile Adjustments for Hero */
+@media (max-width: 767px) {
+  #hero {
+    padding-top: calc(var(--nav-height) + 1rem);
+    padding-bottom: 1.5rem;
+  }
+
+  .hero-kinetic-stack {
+    margin: 1rem 0;
+  }
+
+  .hero-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .hero-statement {
+    max-width: 100%;
+  }
+
+  .hero-cta-group {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════════
@@ -1310,7 +1344,7 @@ a {
   padding: 0.6rem 0.9rem;
   color: var(--text-primary);
   font-family: var(--font-body);
-  font-size: 0.88rem;
+  font-size: 16px; /* Ensure 16px to prevent iOS zoom */
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -1358,6 +1392,25 @@ a {
   /* Pricing grid: stack on mobile */
   .placeholder-pricing-row {
     grid-template-columns: 1fr;
+  }
+
+  /* 2. Reels Strip: Mobile optimizations */
+  .reels-grid {
+    gap: 0.75rem;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+  .reel-card {
+    width: 82vw; /* Ensure ~1.2 cards visible */
+  }
+
+  /* 3. Footer Optimization */
+  .studio-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .studio-legal {
+    text-align: left;
   }
 }
 
@@ -1542,7 +1595,7 @@ a {
 .reel-card {
   position: relative;
   flex: 0 0 auto;
-  width: min(320px, 92vw);
+  width: min(320px, 75vw); /* Show ~1.3 cards on mobile */
   aspect-ratio: 9 / 16;
   border-radius: 14px;
   overflow: hidden;
@@ -1555,6 +1608,12 @@ a {
   outline: none;
   scroll-snap-align: start;
   /* Card is filtered in/out — manage visibility via JS class */
+}
+
+@media (min-width: 768px) {
+  .reel-card {
+    width: min(320px, 92vw);
+  }
 }
 
 .reel-card:hover {
@@ -2389,7 +2448,7 @@ a {
   padding-bottom: 2rem; /* space for char counter */
   color: var(--text-primary);
   font-family: var(--font-body);
-  font-size: 0.92rem;
+  font-size: 16px; /* Ensure 16px to prevent iOS zoom */
   line-height: 1.6;
   resize: vertical;
   min-height: 90px;
